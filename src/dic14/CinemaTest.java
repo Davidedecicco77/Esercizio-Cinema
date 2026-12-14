@@ -16,6 +16,12 @@ public class CinemaTest {
 		cinema.generaBiglietti();
 		cinema.stampaSpettacolo();
 		
+		if (cinema.getTotaleSpettatori() >= 0) {
+			System.out.println("Totale spettatori inseriti: " + cinema.getTotaleSpettatori());
+			System.out.println("Spettatori in sala: " + (cinema.getZonaSinistra().size() + cinema.getZonaCentrale().size() + cinema.getZonaDestra().size()));
+			System.out.println("Spettatori in lista d'attesa: " + cinema.getListaAttesa().size());
+		}
+		
 		input.close();
 		System.exit(0);
 

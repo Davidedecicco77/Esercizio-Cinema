@@ -1,87 +1,96 @@
 package dic14;
 
+import java.util.ArrayList;
+
 public class Cinema {
 	private int totaleSpettatori;
-	private int [] zonaSinistra;
-	private int [] zonaCentrale;
-	private int [] zonaDestra;
+	private ArrayList<Integer> zonaSinistra;
+	private ArrayList<Integer> zonaCentrale;
+	private ArrayList<Integer> zonaDestra;
+	private ArrayList<Integer> listaAttesa;
 	
-	private int contaSinistra;
-	private int contaCentrale;
-	private int contaDestra;
 	
 	public Cinema() {
-		zonaSinistra = new int [100];
-		zonaCentrale = new int [100];
-		zonaDestra = new int [100];
-		contaSinistra = 0;
-		contaCentrale = 0;
-		contaDestra = 0;
+		this.totaleSpettatori = 0;
+		this.zonaSinistra = new ArrayList<>();
+		this.zonaCentrale = new ArrayList<>();
+		this.zonaDestra = new ArrayList<>();
+		this.listaAttesa = new ArrayList<>();
+	}
+		
+	public int getTotaleSpettatori() {
+		return totaleSpettatori;
+	}
+	
+	public ArrayList<Integer> getZonaSinistra() {
+		return zonaSinistra;
+	}
+	
+	public ArrayList<Integer> getZonaCentrale() {
+		return zonaCentrale;
+	}
+	
+	public ArrayList<Integer> getZonaDestra() {
+		return zonaDestra;
+	}
+	
+	public ArrayList<Integer> getListaAttesa() {
+		return listaAttesa;
 	}
 	
 	public void setTotaleSpettatori(int totale) {
 		if (totale < 0) {
-			System.out.println("Errore: il numero di spettatori non può essere negativo!");
-			this.totaleSpettatori = -1;
-		} else if (totale > 300) {
-			System.out.println("La sala ha solo 300 posti disponibili!");
+			System.out.println("Errore: valore inesistente. Il numero non può essere negativo!");
 			this.totaleSpettatori = -1;
 		} else {
 			this.totaleSpettatori = totale;
 		}
 	}
 	
-	public int getTotaleSpettatori() {
-		return totaleSpettatori;
-	}
-	
 	public void generaBiglietti() {
-		if (totaleSpettatori < 0) {
+		if (getTotaleSpettatori() < 0) {
 			return;
 		}
-		for (int biglietto = 1; biglietto <= totaleSpettatori; biglietto++) {
-			int resto = biglietto % 3;
-			
-			if (resto == 1) {
-				zonaCentrale[contaCentrale] = biglietto;
-				contaCentrale++;
-			} else if (resto == 2) {
-				zonaSinistra[contaSinistra] = biglietto;
-				contaSinistra++;
+		
+		int daFarEntrare = getTotaleSpettatori();
+		if (daFarEntrare > 300) {
+			daFarEntrare = 300;
+		}
+		
+		for (int i = 1; i <= daFarEntrare; i++) {
+			if (i % 3 == 1) {
+				getZonaCentrale().add(i);
+			} else if (i % 3 == 2) {
+				getZonaSinistra().add(i);
 			} else {
-				zonaDestra[contaDestra] = biglietto;
-				contaDestra++;
+				getZonaDestra().add(i);
 			}
+		}
+		
+		if (getTotaleSpettatori() > 300) {
+			for (int i = 301; i <= getTotaleSpettatori(); i++) {
+				getListaAttesa().add(i);
+			}
+			
+			System.out.println("Sala piena! Sono entrati 300 spettatori.");
+			System.out.println("I restanti " + getListaAttesa().size() + " spettatori sono in lista d'attesa fuori dalla sala");
 		}
 	}
 	
 	public void stampaSpettacolo() {
-		if (totaleSpettatori < 0) {
-			System.out.println("Valore inesistente, nessun biglietto assegnato.");
+		if (getTotaleSpettatori() < 0) {
+			System.out.println("Valore inesistente: nessun biglietto assegnato");
 			return;
 		}
 		
-		System.out.print("Zona sinistra: ");
-		for (int i = 0; i < contaSinistra; i++) {
-			System.out.print(zonaSinistra[i] + " ");
+		System.out.println("Zona sinistra: " + getZonaSinistra());
+		System.out.println("Zona centrale: " + getZonaCentrale());
+		System.out.println("Zona destra: " + getZonaDestra());
+		
+		if (!getListaAttesa().isEmpty()) {
+			System.out.println("Lista d'attesa: " + getListaAttesa());
 		}
-		
-		System.out.println();
-		
-		System.out.print("Zona centrale: ");
-		for (int i= 0; i < contaCentrale; i++) {
-			System.out.print(zonaCentrale[i] + " ");
-		}
-		
-		System.out.println();
-		
-		System.out.print("Zona destra: ");
-		for (int i = 0; i < contaDestra; i++) {
-			System.out.print(zonaDestra[i] + " ");
-		}
-		
-		System.out.println();
-		
-		System.out.println("Assegnati " + contaSinistra + " posti a sinistra, " + contaCentrale + " posti al centro, " + contaDestra + " posti a destra: " + "totale " + totaleSpettatori + " spettatori.");
 	}
 }
+	
+	
