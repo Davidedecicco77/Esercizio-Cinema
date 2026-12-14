@@ -83,14 +83,35 @@ public class Cinema {
 			return;
 		}
 		
-		System.out.println("Zona sinistra: " + getZonaSinistra());
-		System.out.println("Zona centrale: " + getZonaCentrale());
-		System.out.println("Zona destra: " + getZonaDestra());
+		System.out.print("Zona sinistra: ");
+		for (int i = 0; i < getZonaSinistra().size(); i++) {
+			System.out.print(getZonaSinistra().get(i) + " "); 
+		}
+		System.out.println();
+		
+		System.out.print("Zona centrale: ");
+		for (int i = 0; i < getZonaCentrale().size(); i++) {
+			System.out.print(getZonaCentrale().get(i) + " ");
+		}
+		System.out.println();
+		
+		System.out.print("Zona destra: ");
+		for (int i = 0; i < getZonaDestra().size(); i++) {
+			System.out.print(getZonaDestra().get(i) + " ");
+		}
+		System.out.println();
 		
 		if (!getListaAttesa().isEmpty()) {
-			System.out.println("Lista d'attesa: " + getListaAttesa());
+			System.out.println("Lista d'attesa: ");
+			for (int i = 0; i < getListaAttesa().size(); i++) {
+				System.out.print(getListaAttesa().get(i) + " ");
+			}
+			
+			System.out.println();
 		}
+		
 	}
+	
 }
 	
 	
